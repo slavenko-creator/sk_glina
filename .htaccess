@@ -1,0 +1,25 @@
+RewriteEngine On
+
+# EKSPLICITNO DOZVOLI UPLOADS MAPU - OVO MORA BITI PRVO!
+RewriteRule ^uploads/ - [L,NC]
+
+# EKSPLICITNO DOZVOLI DOWNLOAD MAPU (samo èitanje)
+RewriteRule ^download/ - [L,NC]
+
+DirectoryIndex index.php index.html
+
+# HTTPS redirect - ali ne za lokalnu IP adresu
+RewriteCond %{HTTP_HOST} !^192\.168\.0\.105$
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Rewrite za vijesti
+RewriteRule ^vijesti/([a-zA-Z0-9\-]+)/?$ vijest.php?slug=$1 [L,QSA]
+
+# Prisilni download za APK fajlove
+<FilesMatch "\.(apk)$">
+    ForceType application/vnd.android.package-archive
+    Header set Content-Disposition attachment
+</FilesMatch>
+
+Options -Indexes

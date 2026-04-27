@@ -1,0 +1,508 @@
+/* ============================================
+   MAIN PAGE STYLES
+   assets/css/main.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cuprum:wght@400;700&display=swap');
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   HERO SEKCIJA
+   ============================================ */
+
+.hero {
+    position: relative;
+    min-height: 300px;
+    background-color: #000;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+    padding: 20px;
+    font-family: 'Cuprum', sans-serif;
+    color: #0a1368;
+}
+
+.hero-content {
+    max-width: 80%;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.hero h1,
+.hero h2,
+.hero p {
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+    max-width: 100%;
+    margin: 0;
+    text-align: right;
+}
+
+.hero h1 { font-size: 32px; font-weight: 700; line-height: 1.3; }
+.hero h2 { font-size: 28px; font-weight: 400; margin-top: 10px; line-height: 1.2; }
+.hero p  { font-size: 18px; margin-top: 15px; font-weight: 400; }
+
+.hero a {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 25px;
+    background: #FFD700;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    align-self: center;
+    text-align: center;
+}
+
+.hero a:hover { background: #FFC107; }
+
+/* ============================================
+   KLIZEĆA TRAKA VIJESTI
+   ============================================ */
+
+.scrolling-news {
+    background: #002B5C;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    padding: 10px 0;
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+    border-top: 2px solid #ffd700;
+    border-bottom: 2px solid #ffd700;
+}
+
+.scrolling-wrapper {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scrollNews 50s linear infinite;
+}
+
+.scrolling-wrapper a {
+    display: inline-block;
+    padding: 0 20px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.scrolling-wrapper a:hover { color: #ffd700; }
+
+@keyframes scrollNews {
+    0%   { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ============================================
+   GLAVNI SADRŽAJ
+   ============================================ */
+
+main {
+    width: 100%;
+    padding: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   SEKCIJE
+   ============================================ */
+
+section {
+    background: #fff;
+    padding: 0;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.section-header {
+    padding: 20px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-header h2 {
+    font-size: 1.15rem;
+    color: #002B5C;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-header h2 i { color: #ffd700; }
+
+.section-header a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffd700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.section-header a:hover { color: #002B5C; }
+
+.section-body { padding: 20px 24px 24px; }
+
+/* ============================================
+   GRID
+   ============================================ */
+
+.grid3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+/* ============================================
+   KARTICE VIJESTI
+   ============================================ */
+
+.news-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: #002B5C;
+}
+
+.news-card-img {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.news-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.news-card:hover .news-card-img img { transform: scale(1.04); }
+
+.news-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.news-body h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #002B5C;
+    line-height: 1.4;
+}
+
+.news-body p {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.news-card-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.news-read-more {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #ffd700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+
+.news-card:hover .news-read-more { color: #002B5C; }
+
+/* ============================================
+   KARTICE NATJECANJA
+   ============================================ */
+
+.competition-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.card-competition {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.card-competition:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    border-color: #002B5C;
+}
+
+.card-competition-header {
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card-competition h4 {
+    margin: 0;
+    color: #002B5C;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.card-competition-status {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.status-past    { background: #f1f5f9; color: #64748b; }
+.status-current { background: #dcfce7; color: #166534; }
+.status-next    { background: #fefce8; color: #854d0e; }
+
+.card-competition-body { padding: 12px 16px; }
+
+.card-competition-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.card-competition-row:last-child { margin-bottom: 0; }
+.card-competition-row i { color: #ffd700; width: 14px; flex-shrink: 0; }
+.card-competition-row strong { color: #002B5C; }
+
+/* ============================================
+   SPONZORI PREVIEW
+   ============================================ */
+
+.sponzori-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    align-items: center;
+}
+
+.sponzor-preview-card {
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 100px;
+}
+
+.sponzor-preview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    border-color: #ffd700;
+    background: white;
+}
+
+.sponzor-preview-card img {
+    max-width: 100%;
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(20%);
+    transition: filter 0.3s ease;
+}
+
+.sponzor-preview-card:hover img { filter: grayscale(0%); }
+
+.sponzor-preview-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.sponzor-preview-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.sponzor-preview-badge.generalni { background: #002B5C; color: #ffd700; }
+.sponzor-preview-badge.zlatni    { background: #ffd700; color: #002B5C; }
+.sponzor-preview-badge.srebrni   { background: #e2e8f0; color: #475569; }
+.sponzor-preview-badge.broncani  { background: #fed7aa; color: #9a3412; }
+.sponzor-preview-badge.ostalo    { background: #f1f5f9; color: #64748b; }
+
+.sponzori-loading {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    grid-column: 1 / -1;
+}
+
+.sponzori-loading i { color: #ffd700; margin-right: 8px; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+    background: #222;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer a {
+    color: #FFD700;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* ============================================
+   RESPONZIVNOST
+   ============================================ */
+
+@media (min-width: 768px) {
+    .hero { height: 400px; padding: 20px 60px; }
+    .hero h1 { font-size: 40px; }
+    .hero h2 { font-size: 36px; }
+    .hero p  { font-size: 20px; }
+    .hero a  { font-size: 16px; margin-top: 50px; }
+    .grid3 { grid-template-columns: repeat(2, 1fr); }
+    .competition-cards { grid-template-columns: repeat(2, 1fr); }
+    main { padding: 20px; }
+    .scrolling-wrapper a { font-size: 15px; padding: 0 30px; }
+}
+
+@media (min-width: 1024px) {
+    .hero { height: 450px; padding: 20px 100px; }
+    .hero-content { max-width: 60%; }
+    .hero h1 { font-size: 50px; }
+    .hero h2 { font-size: 42px; }
+    .hero p  { font-size: 22px; }
+    .hero a  { margin-top: 60px; }
+    .grid3 { grid-template-columns: repeat(3, 1fr); }
+    .competition-cards { grid-template-columns: repeat(3, 1fr); }
+    main { max-width: 1100px; margin: 20px auto; }
+    .news-card-img { height: 200px; }
+}
+
+@media (min-width: 1200px) {
+    main { max-width: 1200px; }
+    .hero { padding: 20px 120px; }
+    .hero-content { max-width: 55%; }
+}
+
+@media (max-width: 480px) {
+    .hero { min-height: 250px; padding: 15px; }
+    .hero h1 { font-size: 24px; }
+    .hero h2 { font-size: 22px; }
+    .hero p  { font-size: 14px; }
+    .hero a  { padding: 10px 20px; font-size: 13px; margin-top: 30px; }
+    .section-body { padding: 14px 16px; }
+}
+
+@media (max-width: 380px) {
+    .hero { padding: 15px; }
+}
+
+/* ============================================
+   PRINT
+   ============================================ */
+
+@media print {
+    .hero, .scrolling-news, nav, footer { display: none; }
+    body { background: white; color: black; }
+}
+
+/* ============================================
+   BROWSER QUIRKS
+   ============================================ */
+
+@supports (-webkit-touch-callout: none) {
+    .hero { background-attachment: scroll; }
+}
+
+@media (prefers-contrast: high) {
+    .hero h1, .hero p { text-shadow: 2px 2px 0 black; }
+}

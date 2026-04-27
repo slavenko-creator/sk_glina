@@ -1,0 +1,10 @@
+# Zabrani PHP izvršavanje
+<FilesMatch "\.(php|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Zabrani listing direktorija
+Options -Indexes
+
+# Dozvoli pristup svim ostalim datotekama
+Require all granted

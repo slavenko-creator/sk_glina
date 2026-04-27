@@ -1,0 +1,86 @@
+/* Header osnovno */
+header {
+    position: relative;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 999;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-main {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.site-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: red;
+}
+
+/* Hamburger */
+.hamburger {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.logo2 {
+    height: 35px;
+}
+
+/* Mobile dropdown */
+.mobile-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.mobile-nav .nav-container a {
+    display: block;
+    padding: 10px 0;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.mobile-nav .nav-container a:hover {
+    background: #007ACC;
+    color: #fff;
+}
+
+/* Desktop override */
+@media(min-width:768px) {
+    .hamburger { display: none; }
+    .mobile-nav {
+        display: flex !important;
+        flex-direction: row;
+        justify-content: flex-end;
+        margin-top: 0;
+    }
+    .mobile-nav .nav-container a {
+        display: inline-block;
+        margin-left: 10px;
+        padding: 8px 12px;
+    }
+}
